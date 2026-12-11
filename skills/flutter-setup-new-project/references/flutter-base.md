@@ -19,11 +19,21 @@ For a supported direct scaffold, adapt this command to the requested parameters 
 flutter create --empty --no-pub --project-name shop_app --org com.example --platforms android,ios /path/to/shop_app
 ```
 
-Run the base generator or direct scaffold once. In a manual port, merge only the relevant dependencies, FVM and analyzer configuration, the app and core source, selected features, localization inputs, used assets and their licenses. Adapt Dart package imports and regenerate code in the new project. Keep generated Flutter outputs and platform scaffolds owned by the destination. Set native display names and any explicit IDs per platform when the `--org` default is insufficient. Use the current base guide for native integrations that are in scope. Keep other apps' signing, Firebase files, private config, and build outputs out of the new project.
+Run the base generator or direct scaffold once. In a manual port, carry the inventoried component foundation and its support dependencies together with the FVM and analyzer configuration, app/core source, selected features, localization inputs, used assets and their licenses. Selecting features does not mean silently dropping shared components. Adapt Dart package imports and regenerate code in the new project. Keep generated Flutter outputs and platform scaffolds owned by the destination. Set native display names and any explicit IDs per platform when the `--org` default is insufficient. Use the current base guide for native integrations that are in scope. Keep other apps' signing, Firebase files, private config, and build outputs out of the new project.
+
+## Complete the component foundation before screen work
+
+Inspect the actual shared library and gallery before implementing design screens. Default to retaining compatible reusable components, even if they are first used by a later screen. For each component, record the source symbol/path, destination symbol/path, gallery example, and disposition (retained, adapted, excluded, or replaced). Give a concrete reason for exclusions and replacements; a different brand or a component not yet used on the first screen is not sufficient. Keep this mapping with working notes or existing setup documentation.
+
+Port each component's supporting widgets, utilities, themes, localization, assets, and required dependencies. Preserve behavior while adapting product styling. In particular, shared refresh behavior includes its scroll view/viewport handling and request completion; a stock `RefreshIndicator` with similar colors does not retain that behavior. Inspect current source APIs and examples rather than assuming every widget can be copied in isolation.
+
+Before declaring setup ready, reconcile the mapping with destination files and gallery coverage, resolve missing retained components and dependencies, and check for recreated stock equivalents. Native Flutter primitives inside the shared implementation are expected. Validate the regular and demo entry points and the removable-demo boundary as described below. Complete this foundation checkpoint before feature-screen implementation; build/analyzer success alone cannot establish component completeness.
 
 ## Extract the base gallery into the demo
 
 The base may copy its example gallery into product folders. Confirm actual paths in the selected checkout.
+
+Move and adapt the existing gallery alongside the retained component inventory. Preserve its meaningful variants and interaction examples, using the real shared product widgets. Keep the gallery's fixture records and labels removable; keep the reusable widget implementations outside the demo. A small replacement gallery that silently omits retained components does not complete the port.
 
 | Base source | New project |
 | --- | --- |
