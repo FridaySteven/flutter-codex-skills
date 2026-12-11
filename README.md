@@ -11,6 +11,7 @@ Reusable Codex skills for Flutter project setup, architecture, screen implementa
 | [`flutter-implement-ui`](skills/flutter-implement-ui/SKILL.md) | Build screens and reusable widgets from designs or briefs. |
 | [`flutter-app-icons`](skills/flutter-app-icons/SKILL.md) | Set up launcher icons and Android notification icons from a logo. |
 | [`flutter-build-scripts`](skills/flutter-build-scripts/SKILL.md) | Set up staging and production release builds for iOS and Android. |
+| [`flutter-app-logging`](skills/flutter-app-logging/SKILL.md) | Add config-gated debug logs for HTTP, notifications, and internet connectivity. |
 | [`flutter-iphone-duo-dock`](skills/flutter-iphone-duo-dock/SKILL.md) | Diagnose misplaced Back and Close controls in iPhone Duo layouts. |
 | [`flutter-build-responsive-layout`](skills/flutter-build-responsive-layout/SKILL.md) | Adapt Flutter layouts to different screen sizes. |
 | [`flutter-fix-layout-issues`](skills/flutter-fix-layout-issues/SKILL.md) | Diagnose overflows and unbounded constraints. |

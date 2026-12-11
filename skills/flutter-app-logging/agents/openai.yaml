@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flutter App Logging"
+  short_description: "Gate Flutter console logs by build mode and config"
+  default_prompt: "Use $flutter-app-logging to add debug-only HTTP, notification, and internet logs to both flavors of my Flutter app."
