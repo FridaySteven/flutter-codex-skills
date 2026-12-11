@@ -2,7 +2,7 @@
 
 ## Scaffold with the selected SDK
 
-Read the current base `AGENTS.md`, `NEW_PROJECT_SETUP.md`, and `tool/new_project.example.json` before running its generator. Keep the configuration file outside the base source and the new project's public files. Set its destination, Dart project name, display name, organization, Android application ID, and iOS bundle ID as applicable. Use the new app's runtime settings. Leave store IDs unset until the app has its own.
+Read the current base `AGENTS.md`, `NEW_PROJECT_SETUP.md`, and `tool/new_project.example.json` before running its generator. Keep the configuration file outside the base source and the new project's public files. Set its destination, Dart project name, display name, organization, Android application ID, and iOS bundle ID as applicable. Use the new app's settings. Leave store IDs unset until the app has its own. After generation, wire the [app configuration](app-configuration.md) for the environments the project uses.
 
 Run from the base checkout using its FVM pin if selected:
 

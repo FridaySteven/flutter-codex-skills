@@ -14,7 +14,7 @@ description: Bootstrap a new Flutter app from supplied project details and desig
 ## Create the project and apply the base
 
 1. Create a fresh destination with Flutter's app generator from the supplied details. For Android and iOS, prefer the base's maintained generator if it matches the request. It runs `flutter create` first, then ports the foundation. For platforms or options the base generator cannot express, run `flutter create` directly with the selected SDK and port compatible foundation files. See the [base porting guide](references/flutter-base.md) for commands and the copy boundary.
-2. Preserve the new scaffold's package name, native identities, and selected platforms. Reuse the base's applicable composition, routing, state management, shared infrastructure, styles, and widgets. Carry the source and asset licenses. Give project-specific runtime settings to the new app and configure optional services only when requested.
+2. Preserve the new scaffold's package name, native identities, and selected platforms. Reuse the base's applicable composition, routing, state management, shared infrastructure, styles, and widgets. Carry the source and asset licenses. Follow the [app configuration guide](references/app-configuration.md) to carry the base settings through startup. Pair the Dart config and native identity for each requested environment. Configure optional services only when requested.
 3. Build the actual theme from the supplied design. Set shared color, typography, spacing, shape, and component states in the app theme and shared UI. Adapt the existing base widgets where they fit and showcase those same widgets in the demo. Keep approved product text and locales in the app's product localization catalogs.
 
 ## Isolate the demo
