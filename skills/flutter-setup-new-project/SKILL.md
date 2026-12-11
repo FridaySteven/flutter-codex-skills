@@ -1,0 +1,25 @@
+---
+name: flutter-setup-new-project
+description: Bootstrap a new Flutter app from supplied project details and designs. Run Flutter create, port the reusable Flutter Base foundation, and isolate the component gallery and its sample content in a removable demo folder.
+---
+
+# Set up a new Flutter project
+
+## Resolve inputs and sources
+
+- Use the supplied Dart project name, display name, organization, native identifiers where applicable, target platforms, destination, and design. Honor the requested Flutter version or use the base's FVM pin. Resolve missing identity or destination details only when they cannot be inferred safely. Branding can follow when the design arrives.
+- Use an existing checkout of [Flutter Base](https://github.com/FridaySteven/flutter-base.git) first. Check the path given by the user, nearby checkouts, and `~/Desktop/Workspace/Flutter base` when present. Confirm the checkout by its documentation and generator. If absent, clone the indicated repository into a separate working directory. Treat the base as a read-only source for this task.
+- Load applicable skills from the target repo, then the user's installed skills. If a needed skill is absent, read its folder and referenced files from a local checkout of [Flutter Codex Skills](https://github.com/FridaySteven/flutter-codex-skills.git), or clone that repo when no checkout exists. Use `flutter-bloc-clean-architecture` for feature boundaries and `flutter-implement-ui` for the supplied design. Apply specialist skills, such as responsive layouts, app icons, or release scripts, when their work is in scope.
+
+## Create the project and apply the base
+
+1. Create a fresh destination with Flutter's app generator from the supplied details. For Android and iOS, prefer the base's maintained generator if it matches the request. It runs `flutter create` first, then ports the foundation. For platforms or options the base generator cannot express, run `flutter create` directly with the selected SDK and port compatible foundation files. See the [base porting guide](references/flutter-base.md) for commands and the copy boundary.
+2. Preserve the new scaffold's package name, native identities, and selected platforms. Reuse the base's applicable composition, routing, state management, shared infrastructure, styles, and widgets. Carry the source and asset licenses. Give project-specific runtime settings to the new app and configure optional services only when requested.
+3. Build the actual theme from the supplied design. Set shared color, typography, spacing, shape, and component states in the app theme and shared UI. Adapt the existing base widgets where they fit and showcase those same widgets in the demo. Keep approved product text and locales in the app's product localization catalogs.
+
+## Isolate the demo
+
+- Keep the runnable gallery and everything exclusive to it in one removable folder. Use `lib/demo/` for the default Dart-only runner. This includes pages, routes, locale resources and delegates, labels, sample data, sample data models, mock repositories, and demo-owned assets. Use a dedicated entry point such as `lib/demo/main_demo.dart`; give it its own navigation and wire the shared theme, needed providers and services, and both the product and demo localization delegates.
+- Keep dependencies one-way. The demo may use the product theme, components, and domain API. The normal app and its generated files, tests, and build settings must work with the entire demo folder absent. Move demo-only catalog entries out of product localization and attach a demo localization delegate only to the demo app. See the [base porting guide](references/flutter-base.md) for handling routes and demo assets.
+- Run dependency resolution and regenerate localization and routes from the new project. Run the project's analyzer and focused tests where applicable. Verify the regular and demo entry points separately. Open the gallery, navigate example screens, and check sample data and localized labels when a runtime is available. In a disposable copy, omit the demo folder, regenerate, and check the regular app again, including an applicable build when the toolchain is available. Keep the gallery in the actual project for design review.
+- Hand off the project location, retained foundation features, normal and demo run commands, and what was verified.

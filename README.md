@@ -1,11 +1,12 @@
 # Flutter Codex Skills
 
-Reusable Codex skills for Flutter architecture, screen implementation, release builds, and testing.
+Reusable Codex skills for Flutter project setup, architecture, screen implementation, release builds, and testing.
 
 ## Skills
 
 | Skill | Use it to |
 | --- | --- |
+| [`flutter-setup-new-project`](skills/flutter-setup-new-project/SKILL.md) | Create a new Flutter app from the base with a removable demo and project-specific theme. |
 | [`flutter-bloc-clean-architecture`](skills/flutter-bloc-clean-architecture/SKILL.md) | Organize features and state with BLoC and Clean Architecture. |
 | [`flutter-implement-ui`](skills/flutter-implement-ui/SKILL.md) | Build screens and reusable widgets from designs or briefs. |
 | [`flutter-app-icons`](skills/flutter-app-icons/SKILL.md) | Set up launcher icons and Android notification icons from a logo. |
@@ -33,4 +34,4 @@ Use the Flutter and Dart SDK versions required by your project. Interactive layo
 
 ## Reuse
 
-You may copy and use the five original Flutter skill folders in your own projects. The responsive layout, layout debugging, widget test, integration test, and Dart unit test skills include upstream Flutter and Dart notices. [Third-party notices](THIRD_PARTY_NOTICES.md)
+You may copy and use the original Flutter skill folders in your own projects. The responsive layout, layout debugging, widget test, integration test, and Dart unit test skills include upstream Flutter and Dart notices. [Third-party notices](THIRD_PARTY_NOTICES.md)
