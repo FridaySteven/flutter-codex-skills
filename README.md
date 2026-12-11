@@ -6,7 +6,7 @@ Reusable Codex skills for Flutter project setup, architecture, screen implementa
 
 | Skill | Use it to |
 | --- | --- |
-| [`flutter-setup-new-project`](skills/flutter-setup-new-project/SKILL.md) | Create a new Flutter app from the base with a removable demo and project-specific theme. |
+| [`flutter-setup-new-project`](skills/flutter-setup-new-project/SKILL.md) | Create a new Flutter app from the base with CodeGraph, a removable demo, and a project-specific theme. |
 | [`flutter-bloc-clean-architecture`](skills/flutter-bloc-clean-architecture/SKILL.md) | Organize features and state with BLoC and Clean Architecture. |
 | [`flutter-implement-ui`](skills/flutter-implement-ui/SKILL.md) | Build screens and reusable widgets from designs or briefs. |
 | [`flutter-app-icons`](skills/flutter-app-icons/SKILL.md) | Set up launcher icons and Android notification icons from a logo. |

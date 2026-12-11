@@ -1,6 +1,6 @@
 ---
 name: flutter-setup-new-project
-description: Bootstrap a new Flutter app from supplied project details and designs. Run Flutter create, port the reusable Flutter Base foundation, and isolate the component gallery and its sample content in a removable demo folder.
+description: Bootstrap a new Flutter app from supplied project details and designs. Run Flutter create, port the reusable Flutter Base foundation, initialize CodeGraph, and isolate the component gallery and its sample content in a removable demo folder.
 ---
 
 # Set up a new Flutter project
@@ -15,11 +15,17 @@ description: Bootstrap a new Flutter app from supplied project details and desig
 
 1. Create a fresh destination with Flutter's app generator from the supplied details. For Android and iOS, prefer the base's maintained generator if it matches the request. It runs `flutter create` first, then ports the foundation. For platforms or options the base generator cannot express, run `flutter create` directly with the selected SDK and port compatible foundation files. See the [base porting guide](references/flutter-base.md) for commands and the copy boundary.
 2. Preserve the new scaffold's package name, native identities, and selected platforms. Reuse the base's applicable composition, routing, state management, shared infrastructure, styles, and widgets. Carry the source and asset licenses. Follow the [app configuration guide](references/app-configuration.md) to carry the base settings through startup. Pair the Dart config and native identity for each requested environment. Configure optional services only when requested.
-3. Build the actual theme from the supplied design. Set shared color, typography, spacing, shape, and component states in the app theme and shared UI. Adapt the existing base widgets where they fit and showcase those same widgets in the demo. Keep approved product text and locales in the app's product localization catalogs.
+3. From the new app's root, run `codegraph init -y .` to build its first index. If the CLI is missing, follow the [official CLI installation instructions](https://colbymchenry.github.io/codegraph/getting-started/quickstart/#1-install-the-cli). If CodeGraph cannot be installed or run in the current environment, finish the Flutter setup and report that the index is pending.
+   - Add or update the app's `AGENTS.md` to use CodeGraph for navigation and impact analysis. Include `codegraph init -y .` for fresh checkouts, `codegraph sync .` after edits, and `codegraph query <symbol>` to find definitions. Preserve existing project instructions and CodeGraph's ignore rules for generated index data.
+4. Build the actual theme from the supplied design. Set shared color, typography, spacing, shape, and component states in the app theme and shared UI. Adapt the existing base widgets where they fit and showcase those same widgets in the demo. Keep approved product text and locales in the app's product localization catalogs.
 
 ## Isolate the demo
 
 - Keep the runnable gallery and everything exclusive to it in one removable folder. Use `lib/demo/` for the default Dart-only runner. This includes pages, routes, locale resources and delegates, labels, sample data, sample data models, mock repositories, and demo-owned assets. Use a dedicated entry point such as `lib/demo/main_demo.dart`; give it its own navigation and wire the shared theme, needed providers and services, and both the product and demo localization delegates.
 - Keep dependencies one-way. The demo may use the product theme, components, and domain API. The normal app and its generated files, tests, and build settings must work with the entire demo folder absent. Move demo-only catalog entries out of product localization and attach a demo localization delegate only to the demo app. See the [base porting guide](references/flutter-base.md) for handling routes and demo assets.
+
+## Verify and hand off
+
 - Run dependency resolution and regenerate localization and routes from the new project. Run the project's analyzer and focused tests where applicable. Verify the regular and demo entry points separately. Open the gallery, navigate example screens, and check sample data and localized labels when a runtime is available. In a disposable copy, omit the demo folder, regenerate, and check the regular app again, including an applicable build when the toolchain is available. Keep the gallery in the actual project for design review.
-- Hand off the project location, retained foundation features, normal and demo run commands, and what was verified.
+- If CodeGraph initialized successfully, run `codegraph sync .` after the final edits and code generation. Confirm that `codegraph query <symbol>` finds the expected file for a known Dart declaration.
+- Hand off the project location, retained foundation features, normal and demo run commands, CodeGraph status, and what was verified.
