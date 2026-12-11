@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flutter App Icons"
+  short_description: "Create app and notification icons for Flutter"
+  default_prompt: "Use $flutter-app-icons to apply this logo to my Flutter app on Android and iOS, including the Android notification icon."

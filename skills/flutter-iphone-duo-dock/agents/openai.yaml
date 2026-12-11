@@ -1,0 +1,3 @@
+interface:
+  display_name: "Flutter iPhone Duo Dock"
+  short_description: "Fix Back and Close button drift in the iPhone Duo dock"
