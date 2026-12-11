@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flutter API Networking"
+  short_description: "Set up Flutter APIs with Dio, Retrofit, and auth"
+  default_prompt: "Use $flutter-setup-api-networking to configure the Flutter app's API layer and wire one endpoint end to end."

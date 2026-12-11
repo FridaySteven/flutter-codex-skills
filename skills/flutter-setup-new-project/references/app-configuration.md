@@ -16,7 +16,7 @@ fvm flutter run --dart-define-from-file=config/app.json
 
 ## Add staging and production when the app uses both
 
-The generator creates one environment and one native identity per platform. Apply flavor setup after generation, following the current base `NEW_PROJECT_SETUP.md` for native details. Use the iBelanja pattern for pairing app configuration and native identity:
+The generator creates one environment and one native identity per platform. Apply flavor setup after generation, following the current base `NEW_PROJECT_SETUP.md` for native details. Pair each Dart configuration with its native flavor:
 
 | Environment | Android flavor and iOS shared scheme | Dart config file |
 | --- | --- | --- |

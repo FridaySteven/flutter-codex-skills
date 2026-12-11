@@ -1,6 +1,6 @@
 ---
 name: flutter-setup-new-project
-description: Bootstrap a new Flutter app from supplied project details and designs. Run Flutter create, port the reusable Flutter Base foundation, initialize CodeGraph, and isolate the component gallery and its sample content in a removable demo folder.
+description: Bootstrap a new Flutter app from supplied project details and designs. Run Flutter create, port the Flutter Base foundation, initialize CodeGraph, set up backend networking when needed, and isolate the component gallery in a removable demo folder.
 ---
 
 # Set up a new Flutter project
@@ -18,6 +18,7 @@ description: Bootstrap a new Flutter app from supplied project details and desig
 3. From the new app's root, run `codegraph init -y .` to build its first index. If the CLI is missing, follow the [official CLI installation instructions](https://colbymchenry.github.io/codegraph/getting-started/quickstart/#1-install-the-cli). If CodeGraph cannot be installed or run in the current environment, finish the Flutter setup and report that the index is pending.
    - Add or update the app's `AGENTS.md` to use CodeGraph for navigation and impact analysis. Include `codegraph init -y .` for fresh checkouts, `codegraph sync .` after edits, and `codegraph query <symbol>` to find definitions. Preserve existing project instructions and CodeGraph's ignore rules for generated index data.
 4. Build the actual theme from the supplied design. Set shared color, typography, spacing, shape, and component states in the app theme and shared UI. Adapt the existing base widgets where they fit and showcase those same widgets in the demo. Keep approved product text and locales in the app's product localization catalogs.
+5. For an app that calls a REST backend, load `flutter-setup-api-networking` using the skill lookup above. Reuse the base's existing config, Dio and connectivity wiring where suitable, then add the typed Retrofit APIs, repository adapters and session behavior required by the backend contract. Generate the client and prove one endpoint through the product app's DI with an injected test transport. If the API contract is pending, carry the known environment configuration and add endpoint wiring when the contract is available.
 
 ## Isolate the demo
 
