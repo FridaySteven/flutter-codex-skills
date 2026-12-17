@@ -1,30 +1,30 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../domain/notes_repository.dart';
 
+part 'notes_dto.freezed.dart';
 part 'notes_dto.g.dart';
 
-@JsonSerializable(checked: true, createToJson: false)
-final class NotesEnvelopeDto {
-  const NotesEnvelopeDto({required this.data});
+@Freezed(toJson: false)
+abstract class NotesEnvelopeDto with _$NotesEnvelopeDto {
+  const factory NotesEnvelopeDto({required NotesPageDto data}) =
+      _NotesEnvelopeDto;
 
   factory NotesEnvelopeDto.fromJson(Map<String, dynamic> json) =>
       _$NotesEnvelopeDtoFromJson(json);
-
-  final NotesPageDto data;
 }
 
-@JsonSerializable(checked: true, createToJson: false)
-final class NotesPageDto {
-  const NotesPageDto({required this.items, this.nextCursor});
+@Freezed(toJson: false)
+abstract class NotesPageDto with _$NotesPageDto {
+  const NotesPageDto._();
+
+  const factory NotesPageDto({
+    required List<NoteDto> items,
+    String? nextCursor,
+  }) = _NotesPageDto;
 
   factory NotesPageDto.fromJson(Map<String, dynamic> json) =>
       _$NotesPageDtoFromJson(json);
-
-  final List<NoteDto> items;
-
-  @JsonKey(name: 'next_cursor')
-  final String? nextCursor;
 
   NotesPage toDomain() => NotesPage(
     notes: items.map((note) => note.toDomain()),
@@ -32,24 +32,23 @@ final class NotesPageDto {
   );
 }
 
-@JsonSerializable(checked: true, createToJson: false)
-final class NoteDto {
-  const NoteDto({required this.id, required this.title});
+@Freezed(toJson: false)
+abstract class NoteDto with _$NoteDto {
+  const NoteDto._();
+
+  const factory NoteDto({required String id, required String title}) = _NoteDto;
 
   factory NoteDto.fromJson(Map<String, dynamic> json) =>
       _$NoteDtoFromJson(json);
 
-  final String id;
-  final String title;
-
   Note toDomain() => Note(id: id, title: title);
 }
 
-@JsonSerializable(createFactory: false)
-final class CreateNoteDto {
-  const CreateNoteDto({required this.title});
+@Freezed(fromJson: false, toJson: true)
+abstract class CreateNoteDto with _$CreateNoteDto {
+  const factory CreateNoteDto({required String title}) = _CreateNoteDto;
 
-  final String title;
-
-  Map<String, dynamic> toJson() => _$CreateNoteDtoToJson(this);
+  // Retrofit reads this signature before Freezed generates the mixin.
+  @override
+  Map<String, dynamic> toJson();
 }

@@ -7,7 +7,7 @@ Reusable Codex skills for Flutter project setup, architecture, screen implementa
 | Skill | Use it to |
 | --- | --- |
 | [`flutter-setup-new-project`](skills/flutter-setup-new-project/SKILL.md) | Create a new Flutter app from the base with CodeGraph, a removable demo, and a project-specific theme. |
-| [`flutter-setup-api-networking`](skills/flutter-setup-api-networking/SKILL.md) | Set up Dio, Retrofit, typed REST endpoints, and secure token refresh. |
+| [`flutter-setup-api-networking`](skills/flutter-setup-api-networking/SKILL.md) | Build typed Retrofit endpoints on Dio with Freezed, `json_serializable` and secure session handling. |
 | [`flutter-bloc-clean-architecture`](skills/flutter-bloc-clean-architecture/SKILL.md) | Organize features and state with BLoC and Clean Architecture. |
 | [`flutter-implement-ui`](skills/flutter-implement-ui/SKILL.md) | Build screens and reusable widgets from designs or briefs. |
 | [`flutter-app-icons`](skills/flutter-app-icons/SKILL.md) | Set up launcher icons and Android notification icons from a logo. |
@@ -28,6 +28,12 @@ Clone the collection next to your Flutter project. From the Flutter project root
 git clone https://github.com/FridaySteven/flutter-codex-skills.git ../flutter-codex-skills
 mkdir -p .agents/skills
 cp -R ../flutter-codex-skills/skills/flutter-implement-ui .agents/skills/
+```
+
+Keep this collection as the source for shared skills. Where a project needs a portable copy, sync the whole skill folder including references, assets and notices. Review local differences before replacing files. Prefer the project's copy when both are installed. Avoid a second installation for the same scope. To check a copied skill from this collection’s root, compare the two folders before syncing.
+
+```sh
+diff -ru -x .DS_Store skills/flutter-setup-api-networking /path/to/installed/skills/flutter-setup-api-networking
 ```
 
 Use `~/.agents/skills/` for skills you want in all projects. Start a new Codex session and ask it to use the skill by name, for example `Use $flutter-implement-ui to build the attached design.` [Codex skill installation paths](https://developers.openai.com/api/reference/cli#use-the-cli-from-a-coding-agent)

@@ -18,8 +18,8 @@ metadata:
 
 Ensure the testing environment is properly configured before authoring widget tests.
 
-1. Add the `flutter_test` dependency to the `dev_dependencies` section of `pubspec.yaml`.
-2. Place all test files in the `test/` directory at the root of the project.
+1. Reuse `flutter_test`. Add the SDK dev dependency only when needed for an authorized test change.
+2. Follow existing test locations, normally `test/`. Keep demo-only coverage in its own test tree when required.
 3. Suffix all test file names with `_test.dart` (e.g., `widget_test.dart`).
 
 ## Core Components
@@ -32,18 +32,7 @@ Utilize the following `flutter_test` components to interact with and validate th
 
 ## Workflow: Implementing a Widget Test
 
-Copy the following checklist to track progress when implementing a new widget test.
-
-### Task Progress
-- [ ] **Step 1: Define the test.** Use `testWidgets('description', (WidgetTester tester) async { ... })`.
-- [ ] **Step 2: Build the widget.** Call `await tester.pumpWidget(MyWidget())` to render the UI. Wrap the widget in a `MaterialApp` or `Directionality` widget if it requires inherited directional or theme data.
-- [ ] **Step 3: Locate elements.** Instantiate `Finder` objects for the target widgets.
-- [ ] **Step 4: Verify initial state.** Use `expect(finder, matcher)` to validate the initial render.
-- [ ] **Step 5: Simulate interactions.** Execute gestures or inputs (e.g., `await tester.tap(buttonFinder)`).
-- [ ] **Step 6: Rebuild the tree.** Call `await tester.pump()` or `await tester.pumpAndSettle()` to process state changes.
-- [ ] **Step 7: Verify updated state.** Use `expect()` to validate the UI after the interaction.
-- [ ] **Step 8: Run and validate.** Execute `flutter test test/your_test_file_test.dart`.
-- [ ] **Step 9: Feedback Loop.** Review test output -> identify failing matchers -> adjust widget logic or test assertions -> re-run until passing.
+Reproduce the relevant widget state using the project’s theme, localization and injected fixtures. Assert the initial state, interact through visible controls, and check the resulting state or geometry. Use the pinned SDK launcher to run the affected tests. For responsive regressions include the failing viewport, relevant safe insets and a resize on the same widget. Restore test view overrides in teardown.
 
 ## Interaction & State Management
 
@@ -55,7 +44,7 @@ Apply the following conditional logic based on the type of interaction or state 
     2. Call `await tester.pump()` to trigger a single frame rebuild.
 *   **If testing animations, transitions, or asynchronous UI updates:** 
     1. Trigger the action (e.g., `await tester.drag(finder, Offset(500, 0))`).
-    2. Call `await tester.pumpAndSettle()` to repeatedly pump frames until no more frames are scheduled (animation completes).
+    2. Use bounded pumps for continuous animations or loading states. Use `pumpAndSettle()` only when the frame loop is expected to stop.
 *   **If testing text input:** Call `await tester.enterText(textFieldFinder, 'Input string')`.
 *   **If testing items in a dynamic or long list:** Call `await tester.scrollUntilVisible(itemFinder, 500.0, scrollable: listFinder)` to ensure the target widget is rendered before interacting with it.
 

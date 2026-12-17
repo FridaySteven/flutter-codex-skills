@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
 import 'session.dart';
+import 'session_api.dart';
 
 final class NetworkConfig {
   NetworkConfig(String baseUrl, {this.timeout = const Duration(seconds: 20)})
@@ -32,10 +33,16 @@ final class NetworkServices {
     final origin = config.apiBaseUri;
     final api = _client(config, baseUrl: origin.toString());
     final refresh = _client(config, baseUrl: origin.toString());
+    final refreshApi = RefreshApi(refresh);
     final public = _client(config);
     final session = SessionManager(
       tokenStore,
-      refresh: (token) => _rotateTokens(refresh, token),
+      refresh: (token) async {
+        final result = await refreshApi.rotate(
+          RefreshBody(refreshToken: token),
+        );
+        return result.toDomain();
+      },
       // These codes are defined by the example contract.
       isRefreshRejected: (error) {
         if (error is! DioException) return false;
@@ -115,17 +122,3 @@ Dio _client(NetworkConfig config, {String baseUrl = ''}) => Dio(
     followRedirects: false,
   ),
 );
-
-Future<SessionTokens> _rotateTokens(Dio refresh, String token) async {
-  final response = await refresh.post<Object?>(
-    '/v1/auth/refresh',
-    data: {'refresh_token': token},
-  );
-  if (response.data case {
-    'access_token': final String accessToken,
-    'refresh_token': final String refreshToken,
-  } when accessToken.isNotEmpty && refreshToken.isNotEmpty) {
-    return SessionTokens(accessToken: accessToken, refreshToken: refreshToken);
-  }
-  throw const FormatException('Invalid refresh response');
-}

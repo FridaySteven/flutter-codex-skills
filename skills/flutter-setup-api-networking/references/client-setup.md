@@ -2,15 +2,21 @@
 
 ## Dependencies and generation
 
-Use the Flutter and Dart SDK selected by the target project. For a fresh project, resolve compatible runtime and generator versions together. The sample uses Dio 5, Retrofit 4, and JSON serialization.
+Use the target SDK and respect compatible dependency pins. On a fresh FVM app, add the runtime libraries and generators together. In an existing app, add only missing dependencies.
 
 ```sh
-flutter pub add dio retrofit json_annotation
-flutter pub add --dev build_runner retrofit_generator json_serializable
-dart run build_runner build
+fvm flutter pub add dio retrofit freezed_annotation json_annotation
+fvm flutter pub add --dev build_runner freezed json_serializable retrofit_generator
+fvm dart run build_runner build
 ```
 
-Add `flutter_secure_storage` for an installed app that persists bearer credentials. Check its platform requirements against the selected version. Add `flutter_bloc` when the project uses BLoC. Use `fvm flutter` and `fvm dart` for an FVM-managed project. Follow the project's policy for checked-in generated files.
+For projects without FVM use their Flutter and Dart launchers. Generate the code after the DTOs and API declarations are in place.
+
+- [Notes DTOs](../assets/example/lib/src/features/notes/data/notes_dto.dart) show Freezed factories, `.freezed.dart` and `.g.dart` parts, checked decoding, nested lists and pure domain mapping. Preserve identifiers, nullability and key names from the contract. The [example builder configuration](../assets/example/build.yaml) applies snake case to this sample only. In a mixed API use per-model or per-field annotations instead of changing unrelated models.
+- [Session requests](../assets/example/lib/src/network/session_api.dart) disable generated credential string output. For encode-only Freezed bodies, declare the abstract `Map<String, dynamic> toJson();` contract if Retrofit runs before the Freezed mixin exists. Leave the implementation to generation. Check actual outgoing keys with an adapter, including omitted and explicit null values where they differ.
+- Generate the [client](../assets/example/lib/src/features/notes/data/notes_api.dart) against the same injected Dio instance that owns auth and cancellation. Keep the refresh client separate to avoid recursion. Do not hand-edit generated code.
+
+Add `flutter_secure_storage` for an installed app that persists bearer credentials. Check its platform requirements against the selected version. Add `flutter_bloc` when the project uses BLoC. Follow the project's policy for checked-in generated files.
 
 ### Environments and clients
 
@@ -38,7 +44,7 @@ flutter analyze --no-pub
 flutter test --no-pub
 ```
 
-The tests run with an in-memory Dio adapter and example payloads. The package uses a fictitious notes API, with generated Retrofit and DTO files created by `build_runner`. Adapt the client configuration, refresh response shape, failure mapping, and feature endpoints to the target API. Keep sample data and test adapters out of production wiring.
+The tests run with an in-memory Dio adapter and example payloads. The package uses a fictitious notes API, with Retrofit, Freezed and `json_serializable` output created by `build_runner`. Adapt the client configuration, refresh response shape, failure mapping, and feature endpoints to the target API. Keep sample data and test adapters out of production wiring.
 
 At the app's composition root, initialize Flutter before restoring the secure session. Pass the same services to each feature and close them when their owning scope ends.
 
@@ -77,7 +83,7 @@ ValueListenableBuilder<SessionStatus>(
 | `lib/flutter_api_networking_example.dart` | Composition from network services to the notes repository and BLoC |
 | `lib/src/network/network_services.dart` | Environment URL, Dio clients, locale header, sanitized diagnostics, and refresh transport |
 | `lib/src/network/session.dart` | Secure token storage, session ownership, and Dio authentication |
-| `lib/src/network/session_api.dart` | Anonymous Retrofit sign-in and credential DTOs |
+| `lib/src/network/session_api.dart` | Retrofit sign-in, separate refresh API and Freezed credential DTOs |
 | `lib/src/network/dio_api_failure.dart` | Transport-to-application failure translation |
 | `lib/src/features/notes/` | Typed Retrofit methods, JSON DTOs, domain repository, cancellation, and BLoC |
 | `test/` | Local transport and session tests |

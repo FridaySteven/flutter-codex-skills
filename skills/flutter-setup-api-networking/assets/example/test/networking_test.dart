@@ -6,6 +6,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter_api_networking_example/flutter_api_networking_example.dart';
 import 'package:flutter_api_networking_example/src/features/notes/data/api_notes_repository.dart';
 import 'package:flutter_api_networking_example/src/features/notes/data/notes_api.dart';
+import 'package:flutter_api_networking_example/src/features/notes/data/notes_dto.dart';
+import 'package:flutter_api_networking_example/src/network/session_api.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -14,6 +16,80 @@ const _new = SessionTokens(accessToken: 'new', refreshToken: 'refresh-new');
 const _origin = 'https://api.example.test';
 
 void main() {
+  test(
+    'decoded DTOs protect lists and preserve original values during edits',
+    () {
+      final page = NotesPageDto.fromJson({
+        'items': [
+          {'id': '001', 'title': 'First'},
+        ],
+      });
+      expect(page.nextCursor, isNull);
+      final edited = page.items.single.copyWith(title: 'Changed');
+      expect(edited.id, '001');
+      expect(page.items.single.title, 'First');
+      expect(() => page.items.add(edited), throwsUnsupportedError);
+    },
+  );
+
+  test('malformed nested note is an invalid response', () async {
+    final dio = Dio(BaseOptions(baseUrl: _origin));
+    addTearDown(() => dio.close(force: true));
+    dio.httpClientAdapter = _Adapter(
+      (_) async => _json(200, {
+        'data': {
+          'items': [
+            {'id': 1, 'title': 'Wrong type'},
+          ],
+        },
+      }),
+    );
+    await expectLater(
+      ApiNotesRepository(NotesApi(dio)).listNotes(),
+      throwsA(
+        isA<ApiFailure>().having(
+          (error) => error.kind,
+          'kind',
+          ApiFailureKind.invalidResponse,
+        ),
+      ),
+    );
+  });
+
+  test(
+    'refresh uses the contract keys and credential DTOs hide their fields',
+    () async {
+      const login = SignInBody(
+        email: 'hidden@example.test',
+        password: 'secret-pass',
+      );
+      const body = RefreshBody(refreshToken: 'secret-old');
+      final dio = Dio(BaseOptions(baseUrl: _origin));
+      addTearDown(() => dio.close(force: true));
+      dio.httpClientAdapter = _Adapter((request) async {
+        expect(request.method, 'POST');
+        expect(request.uri.toString(), '$_origin/v1/auth/refresh');
+        expect(request.headers['Authorization'], isNull);
+        expect(request.data, {'refresh_token': 'secret-old'});
+        return _json(200, {
+          'access_token': 'secret-access',
+          'refresh_token': 'secret-new',
+        });
+      });
+      final result = await RefreshApi(dio).rotate(body);
+      expect(result.toDomain().accessToken, 'secret-access');
+      expect(result.toDomain().refreshToken, 'secret-new');
+      expect(login.toString(), isNot(contains('hidden@example.test')));
+      for (final dto in [login, body, result]) {
+        expect(dto.toString(), isNot(contains('secret-')));
+      }
+      expect(
+        () => result.copyWith(accessToken: '').toDomain(),
+        throwsFormatException,
+      );
+    },
+  );
+
   test(
     'generated Retrofit routes, headers, JSON, and BLoC work together',
     () async {

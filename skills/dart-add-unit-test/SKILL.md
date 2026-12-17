@@ -17,7 +17,7 @@ metadata:
 ## Structuring Test Files
 Organize test files to mirror the `lib` directory structure to maintain predictability.
 
-* Place all test code within the `test` directory at the root of the package.
+* Use the project’s existing test locations, normally `test/`. Keep removable demo-only tests with the demo if required.
 * Append `_test.dart` to the end of all test file names (e.g., `lib/src/utils.dart` should be tested in `test/src/utils_test.dart`).
 * If writing integration tests, place them in an `integration_test` directory at the root of the package.
 
@@ -30,7 +30,7 @@ Utilize `package:test` as the standard testing library for Dart applications.
 * Validate outcomes using the `expect()` function alongside matchers (e.g., `equals()`, `isTrue`, `throwsA()`).
 * Write asynchronous tests using standard `async`/`await` syntax. The test runner automatically waits for the `Future` to complete.
 * Manage test setup and teardown using `setUp()` and `tearDown()` callbacks.
-* If testing code that relies on dependency injection, use `package:mockito` alongside `package:test` to generate mock objects, configure fixed scenarios, and verify interactions.
+* Reuse project fakes and test doubles. Use generated mocks when they fit the existing test setup.
 
 ## Executing Tests
 Select the appropriate test runner based on the project type and test location.
@@ -41,16 +41,7 @@ Select the appropriate test runner based on the project type and test location.
 
 ## Test Implementation Workflow
 
-Follow this sequential workflow when implementing new test suites. Copy the checklist to track your progress.
-
-### Task Progress
-- [ ] 1. Create the test file in the `test/` directory, ensuring the `_test.dart` suffix.
-- [ ] 2. Import `package:test/test.dart` and the target library.
-- [ ] 3. Define a `main()` function.
-- [ ] 4. Initialize shared resources or mocks using `setUp()`.
-- [ ] 5. Write `test()` cases grouped by functionality using `group()`.
-- [ ] 6. Execute the test suite using the appropriate CLI command.
-- [ ] 7. **Feedback Loop**: Run test -> Review stack trace for failures -> Fix implementation or assertions -> Re-run until passing.
+Capture the contract or failing case in a focused test. Use the project SDK launcher and existing fixtures. Verify behavior before and after the change where possible. Keep assertions tied to the requirement, investigate failures and report any coverage gaps.
 
 ## Examples
 

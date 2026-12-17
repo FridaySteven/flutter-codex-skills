@@ -1,6 +1,6 @@
 ---
 name: flutter-fix-layout-issues
-description: Fixes Flutter layout errors (overflows, unbounded constraints) using Dart and Flutter MCP tools. Use when addressing "RenderFlex overflowed", "Vertical viewport was given unbounded height", or similar layout issues.
+description: Diagnose Flutter overflows, unbounded constraints and parent-data errors from a reproduction, test or widget tree. Use interactive inspection when available.
 metadata:
   model: models/gemini-3.1-pro-preview
   last_modified: Tue, 21 Apr 2026 19:45:59 GMT
@@ -26,18 +26,11 @@ Diagnose layout failures using the following error signatures:
 
 ## Layout Error Resolution Workflow
 
-Copy and use this checklist to systematically resolve layout constraint violations.
+Identify the first failing constraint from the exception, parent tree and a reproducible viewport. When the request is diagnostic only, report the cause and proposed correction without editing.
 
-### Task Progress
-- [ ] Run the application in debug mode to capture the exact layout exception in the console.
-- [ ] Identify the primary error message (ignore cascading "RenderBox was not laid out" errors).
-- [ ] Apply the conditional fix based on the specific error type:
-  - **If "Vertical viewport was given unbounded height"**: Wrap the scrollable child (`ListView`, `GridView`) in an `Expanded` widget to consume remaining space, or wrap it in a `SizedBox` to provide an absolute height constraint.
-  - **If "An InputDecorator...cannot have an unbounded width"**: Wrap the `TextField` or `TextFormField` in an `Expanded` or `Flexible` widget.
-  - **If "RenderFlex overflowed"**: Constrain the overflowing child by wrapping it in an `Expanded` widget (to force it to fit) or a `Flexible` widget (to allow it to be smaller than the allocated space).
-  - **If "Incorrect use of ParentData widget"**: Move the `ParentDataWidget` to be a direct child of its required parent. Ensure `Expanded`/`Flexible` are direct children of `Row`/`Column`/`Flex`. Ensure `Positioned` is a direct child of `Stack`.
-- [ ] Execute Flutter hot reload.
-- [ ] Run validator -> review errors -> fix: Inspect the UI to verify the red/grey error screen or yellow/black overflow stripes are resolved. If new layout errors appear, repeat the workflow.
+For a requested fix, preserve the approved layout, scroll owner and gesture behavior. Use a flex child only when the flex parent has a bounded main axis. Check nested scrollables and inset ownership before adding fixed sizes. For a parent-data error, trace the intervening render objects and move the child under the correct layout parent.
+
+Recheck the original size, affected text scale or keyboard state and a neighboring size. Use a widget test or running app to verify content remains visible and usable without clipping, overflow or new exceptions. Report any missing runtime checks.
 
 ## Examples
 
