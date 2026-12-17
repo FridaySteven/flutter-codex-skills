@@ -7,6 +7,7 @@ Reusable Codex skills for Flutter project setup, architecture, screen implementa
 | Skill | Use it to |
 | --- | --- |
 | [`flutter-setup-new-project`](skills/flutter-setup-new-project/SKILL.md) | Create a new Flutter app from the base with CodeGraph, a removable demo, and a project-specific theme. |
+| [`flutter-setup-declarative-routing`](skills/flutter-setup-declarative-routing/SKILL.md) | Set up AutoRoute for typed routes, nested tabs, guards, deep links and Back navigation. |
 | [`flutter-setup-api-networking`](skills/flutter-setup-api-networking/SKILL.md) | Build typed Retrofit endpoints on Dio with Freezed, `json_serializable` and secure session handling. |
 | [`flutter-bloc-clean-architecture`](skills/flutter-bloc-clean-architecture/SKILL.md) | Organize features and state with BLoC and Clean Architecture. |
 | [`flutter-implement-ui`](skills/flutter-implement-ui/SKILL.md) | Build screens and reusable widgets from designs or briefs. |
@@ -42,4 +43,4 @@ Use the Flutter and Dart SDK versions required by your project. Interactive layo
 
 ## Reuse
 
-You may copy and use the original Flutter skill folders in your own projects. The responsive layout, layout debugging, widget test, integration test, and Dart unit test skills include upstream Flutter and Dart notices. [Third-party notices](THIRD_PARTY_NOTICES.md)
+You may copy and use the original Flutter skill folders in your own projects. The AutoRoute, responsive layout, layout debugging, widget test, integration test, and Dart unit test skills include upstream Flutter and Dart notices. [Third-party notices](THIRD_PARTY_NOTICES.md)

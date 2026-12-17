@@ -2,7 +2,7 @@
 
 ## Flutter
 
-Applies to `flutter-build-responsive-layout`, `flutter-fix-layout-issues`, `flutter-add-widget-test`, and `flutter-add-integration-test`.
+Applies to `flutter-setup-declarative-routing`, `flutter-build-responsive-layout`, `flutter-fix-layout-issues`, `flutter-add-widget-test`, and `flutter-add-integration-test`.
 
 [Upstream revision](https://github.com/flutter/agent-plugins/tree/ff6d472ee66dbed566c4500edee460c94fde0a02) · [License](https://github.com/flutter/agent-plugins/blob/ff6d472ee66dbed566c4500edee460c94fde0a02/LICENSE)
 
